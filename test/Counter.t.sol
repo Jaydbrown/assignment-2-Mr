@@ -12,9 +12,15 @@ contract schoolManagementSystem {
         string name;
         string classAssigned;
     }
-
+    
+    address public owner;
     uint256[] student;
     uint256[] staff;
+
+    constructor() {
+        owner = msg.sender;
+        onlyOwner
+    }
     
     mapping(uint256 => Student) public students;
     mapping(uint256 => mapping(uint256 => Student)) public staffs;
@@ -28,7 +34,7 @@ contract schoolManagementSystem {
                 revert("Student already registered");
             }
             }
-        }
+    
 
         uint256 newId = student.length + 1;
     student.push(newId);
