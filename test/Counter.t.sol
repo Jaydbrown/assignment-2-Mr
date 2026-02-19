@@ -98,9 +98,9 @@ contract schoolManagementSystem {
         return 0;
      }
 
-    function paymentStatus(uint256 _studentId) public returns (bool) {
+    function paymentStatus(uint256 _studentId) public returns (bool, uint256) {
     require(students[_studentId].schoolFees == false, "school fees already paid");
     students[_studentId].schoolFees = !students[_studentId].schoolFees;
-    return students[_studentId].schoolFees;
+    return (students[_studentId].schoolFees, block.timestamp);
 }
 }
